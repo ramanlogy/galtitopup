@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Galti Topup · Topped up by mistake? Get it back as cash.</title>
+<meta name="description" content="Topped up your own NTC or Ncell number by mistake? We find people who need recharge, so you get your money back. Buyers get recharge for less.">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<link rel="preload" as="image" href="assets/hero.jpg">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<style>
+/*
+  White page, near-black type, soft grey surfaces, one accent (Nepal crimson) used sparingly.
+  Shape rule: buttons and chips are full pills, inputs 14px, panels and photos 28px.
+*/
+:root{
+  --bg:#ffffff; --surface:#f5f5f7; --surface-2:#ececef;
+  --text:#1d1d1f; --muted:#6e6e73; --line:rgb(29 29 31 / .1);
+  --ink:#1d1d1f; --ink-text:#ffffff;
+  --accent:#d1123f; --accent-soft:rgb(209 18 63 / .08);
+  --danger:#c4151c;
+  --r-panel:28px; --r-input:14px; --r-pill:999px;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --font:-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI Variable", "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:10;backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);background:rgb(255 255 255 / .8);border-bottom:1px solid var(--line)}
+.nav .wrap{height:58px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:650;letter-spacing:-.01em;text-decoration:none;font-size:17px}
+.mark{width:28px;height:28px;border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:16px}
+.mark i{color:#ff5a7a}
+.nav-links{display:flex;gap:28px;font-size:14px;color:var(--muted)}
+.nav-links a{text-decoration:none}.nav-links a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:600;white-space:nowrap;border-radius:var(--r-pill);transition:transform .2s var(--ease),background .2s,opacity .2s;text-decoration:none}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--ink);color:var(--ink-text);padding:15px 24px;font-size:16px}
+.btn-primary:hover{background:#000}
+.btn-small{padding:8px 16px;font-size:14px}
+.btn-link{color:var(--text);font-size:16px;padding:15px 6px}
+.btn-link i{transition:transform .25s var(--ease)}
+.btn-link:hover i{transform:translateX(3px)}
+
+/* Hero */
+.hero{padding:56px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
+.hello{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-weight:600;font-size:15px;margin-bottom:18px}
+.hello i{color:var(--accent)}
+h1{font-size:clamp(38px,4.6vw,58px);line-height:1.04;letter-spacing:-.04em;font-weight:700;max-width:14ch}
+h1 em{font-style:normal;color:var(--accent)}
+.lede{font-size:clamp(18px,1.6vw,21px);color:var(--muted);margin-top:22px;max-width:32ch;line-height:1.45}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:32px;max-width:520px}
+.choice{display:flex;align-items:center;gap:14px;padding:18px 18px 18px 20px;border-radius:22px;text-decoration:none;transition:transform .2s var(--ease),box-shadow .25s,background .2s}
+.choice:hover{transform:translateY(-2px);box-shadow:0 16px 34px -18px rgb(29 29 31 / .45)}
+.choice:active{transform:scale(.98)}
+.choice > i:first-child{font-size:26px;flex:none}
+.choice span{display:flex;flex-direction:column;line-height:1.25;flex:1;min-width:0}
+.choice b{font-size:16.5px;font-weight:650;letter-spacing:-.01em;white-space:nowrap}
+.choice small{font-size:13.5px;margin-top:3px}
+.choice .go{font-size:18px;transition:transform .25s var(--ease)}
+.choice:hover .go{transform:translateX(3px)}
+.choice.dark{background:var(--ink);color:#fff}
+.choice.dark small{color:rgb(255 255 255 / .72)}
+.choice.dark > i:first-child{color:#ff5a7a}
+.choice.light{background:#fff;color:var(--text);box-shadow:inset 0 0 0 1.5px var(--text)}
+.choice.light:hover{box-shadow:inset 0 0 0 1.5px var(--text),0 16px 34px -18px rgb(29 29 31 / .3)}
+.choice.light small{color:var(--muted)}
+.choice.light > i:first-child{color:var(--accent)}
+
+/* Hero visual: real photo, a screen projected onto the phone, and a live calculator */
+.visual{position:relative}
+.photo{position:relative;border-radius:var(--r-panel);overflow:hidden;background:#f1f1f1;aspect-ratio:1400/1180}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.screen{position:absolute;top:0;left:0;width:300px;height:640px;transform-origin:0 0;background:#000;border-radius:38px;overflow:hidden;opacity:0;transition:opacity .6s ease;font-family:Roboto,"Segoe UI",var(--font)}
+.screen.ready{opacity:1}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);row-gap:22px;padding:70px 18px 0;text-align:center;color:#5a5a5a}
+.keys b{display:block;font-size:44px;font-weight:500;line-height:1}
+.keys small{display:block;font-size:13px;font-weight:600;margin-top:2px;letter-spacing:.04em}
+.ussd{position:absolute;left:8px;right:8px;bottom:118px;background:#2a2a2a;border-radius:30px;padding:26px 24px 16px;color:#e8e8e8;font-size:17px;line-height:1.4;white-space:nowrap}
+.ussd .ok{display:block;text-align:center;font-weight:700;font-size:21px;color:#fff;margin-top:18px}
+
+.calc{position:absolute;left:-28px;bottom:-28px;width:min(320px,80%);background:rgb(255 255 255 / .86);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border:1px solid rgb(255 255 255 / .7);border-radius:24px;padding:20px 22px;box-shadow:0 1px 0 rgb(255 255 255 / .9) inset,0 24px 60px -20px rgb(29 29 31 / .35)}
+.calc label{font-size:13px;color:var(--muted);font-weight:600;display:flex;justify-content:space-between}
+.calc label output{color:var(--text)}
+.calc input[type=range]{width:100%;margin:12px 0 14px;accent-color:var(--accent);height:24px;cursor:pointer}
+.calc .back{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.calc .back span{font-size:14px;color:var(--muted)}
+.calc .back strong{font-size:30px;letter-spacing:-.03em;white-space:nowrap}
+
+/* Sections */
+section{padding:104px 0}
+h2{font-size:clamp(30px,3.8vw,46px);letter-spacing:-.035em;line-height:1.06;font-weight:700;max-width:18ch}
+.sub{color:var(--muted);font-size:18px;margin-top:14px;max-width:48ch}
+
+/* Flow: one dialog, a few short steps. Centered on desktop, bottom sheet on phones. */
+.field{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+.field label,.field .label{font-size:14px;font-weight:600}
+.phone{display:flex;align-items:center;background:#fff;border-radius:var(--r-input);border:1.5px solid var(--line);transition:border-color .2s}
+.phone:focus-within{border-color:var(--text)}
+.phone span{padding:0 4px 0 16px;color:var(--muted);font-size:17px}
+.phone input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:17px;color:var(--text);padding:14px 16px 14px 6px;letter-spacing:.02em}
+.phone input::placeholder{color:#8a8a8f}
+.phone input:focus{outline:none}
+.hint{font-size:13px;color:var(--muted);min-height:19px}
+.hint.err{color:var(--danger)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:#fff;font:inherit;font-size:15px;font-weight:600;color:var(--text);padding:9px 16px;border-radius:var(--r-pill);cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .2s var(--ease)}
+.chip:active{transform:scale(.96)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.other{display:none;margin-top:10px}
+.other.show{display:flex}
+.fine{font-size:13px;color:var(--muted);text-align:center;margin-top:14px;display:flex;gap:6px;justify-content:center;align-items:center}
+.flow{border:0;padding:0;margin:auto;width:min(460px,calc(100% - 32px));max-height:calc(100dvh - 48px);border-radius:var(--r-panel);background:#fff;color:var(--text);box-shadow:0 40px 100px -30px rgb(0 0 0 / .45);overflow:auto}
+.flow::backdrop{background:rgb(29 29 31 / .38);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.sheet{padding:18px 26px 26px;outline:none}
+.sheet-top{display:flex;align-items:center;justify-content:space-between;height:40px;margin-bottom:10px}
+.icon-btn{width:36px;height:36px;border-radius:50%;border:0;background:var(--surface);color:var(--text);display:grid;place-items:center;font-size:18px;cursor:pointer;transition:background .2s,transform .2s var(--ease)}
+.icon-btn:hover{background:var(--surface-2)}.icon-btn:active{transform:scale(.94)}
+.icon-btn[hidden]{display:grid;visibility:hidden}
+.dots{display:flex;gap:6px}
+.dots span{width:6px;height:6px;border-radius:99px;background:var(--surface-2);transition:width .3s var(--ease),background .3s}
+.dots span.on{width:20px;background:var(--text)}
+.step{display:none}
+.step.show{display:block;animation:stepIn .35s var(--ease)}
+@keyframes stepIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.step h3{font-size:26px;letter-spacing:-.03em;line-height:1.15;margin-bottom:6px}
+.step .lead{color:var(--muted);margin-bottom:22px}
+.step .choices{grid-template-columns:1fr;max-width:none;margin-top:18px}
+button.choice{border:0;font:inherit;text-align:left;width:100%;cursor:pointer}
+.quote{background:var(--surface);border-radius:20px;padding:18px 20px;margin:6px 0 20px}
+.quote small{display:block;color:var(--muted);font-size:14px}
+.quote b{display:block;font-size:38px;letter-spacing:-.04em;line-height:1.1;margin-top:2px}
+.quote p{color:var(--muted);font-size:14px;margin-top:4px}
+.quote.empty b{color:#b9b9be}
+.flow .btn-primary{width:100%;padding:17px}
+.summary{list-style:none;background:var(--surface);border-radius:20px;padding:6px 20px;margin:4px 0 18px}
+.summary li{display:flex;justify-content:space-between;gap:16px;padding:13px 0;font-size:15.5px}
+.summary li + li{border-top:1px solid var(--line)}
+.summary li span{color:var(--muted)}
+.summary li b{text-align:right}
+.summary li.total b{font-size:20px;letter-spacing:-.02em}
+.promises{list-style:none;display:grid;gap:10px;margin:0 2px 20px}
+.promises li{display:flex;gap:10px;align-items:center;font-size:14.5px;color:var(--muted)}
+.promises i{font-size:18px;color:var(--accent);flex:none}
+.err-msg{color:var(--danger);font-size:14px;min-height:20px;margin-bottom:8px}
+.alt{display:block;margin:14px auto 0;background:none;border:0;font:inherit;font-size:14.5px;font-weight:600;color:var(--text);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.done-mark{width:64px;height:64px;border-radius:50%;background:#e8f7ee;color:#1a8f4e;display:grid;place-items:center;font-size:32px;margin:6px 0 18px}
+@media (max-width: 600px){
+  .flow{width:100%;max-width:none;margin:auto 0 0;border-radius:28px 28px 0 0;max-height:92dvh}
+  .sheet{padding:14px 20px calc(22px + env(safe-area-inset-bottom))}
+}
+@media (prefers-reduced-motion: no-preference){
+  .flow[open]{animation:sheetUp .45s var(--ease)}
+  @keyframes sheetUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+}
+
+/* Story chat */
+.story{background:var(--surface)}
+.story .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.chat{display:flex;flex-direction:column;gap:10px;max-width:460px;margin-left:auto;width:100%}
+.b{max-width:82%;padding:11px 16px;border-radius:22px;font-size:16px;line-height:1.4}
+.b.them{background:#fff;align-self:flex-start;border-bottom-left-radius:8px}
+.b.us{background:var(--ink);color:#fff;align-self:flex-end;border-bottom-right-radius:8px}
+.who{font-size:12px;color:var(--muted);margin:8px 6px 0}
+.who.r{text-align:right}
+
+/* How it works */
+.path{margin-top:52px;display:grid;grid-template-columns:repeat(3,1fr);position:relative}
+.path::before{content:"";position:absolute;top:27px;left:28px;right:28px;height:1.5px;background:var(--line)}
+.stop{position:relative;padding-right:32px}
+.dot{width:56px;height:56px;border-radius:50%;background:#fff;border:1.5px solid var(--text);display:grid;place-items:center;font-size:24px;position:relative}
+.stop h3{font-size:20px;margin:20px 0 6px;letter-spacing:-.015em}
+.stop p{color:var(--muted);max-width:28ch}
+
+/* Deal bento */
+.bento{margin-top:52px;display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+.tile{border-radius:var(--r-panel);padding:32px;background:var(--surface);position:relative;overflow:hidden}
+.tile.big{grid-row:span 2;background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:space-between;min-height:420px}
+.tile.big::after{content:"";position:absolute;right:-140px;top:-140px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgb(209 18 63 / .45),transparent 62%)}
+.tile.big > *{position:relative;z-index:1}
+.big-num{font-size:clamp(72px,10vw,128px);font-weight:700;letter-spacing:-.05em;line-height:.95}
+.big-num small{display:block;font-size:20px;letter-spacing:-.01em;font-weight:600;opacity:.75;margin-bottom:6px}
+.tile h3{font-size:22px;letter-spacing:-.015em;margin-bottom:8px}
+.tile p{max-width:36ch}
+.tile.big p{opacity:.78}
+.ticks{list-style:none;margin-top:22px;display:grid;gap:10px}
+.ticks li{display:flex;gap:10px;align-items:flex-start}
+.ticks i{font-size:20px;flex:none;margin-top:1px;color:#ff5a7a}
+.price{display:flex;align-items:baseline;gap:10px;margin:14px 0 6px}
+.price b{font-size:48px;letter-spacing:-.04em}
+.price s{color:var(--muted);font-size:20px}
+.muted{color:var(--muted)}
+
+/* FAQ */
+.faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+details:first-child{padding-top:0}
+summary{list-style:none;cursor:pointer;font-size:18px;font-weight:600;display:flex;justify-content:space-between;gap:16px;letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary i{transition:transform .3s var(--ease);color:var(--muted);font-size:20px;flex:none;margin-top:3px}
+details[open] summary i{transform:rotate(45deg)}
+details p{color:var(--muted);margin-top:10px;max-width:58ch}
+
+.final{text-align:center;padding:96px 0 112px;border-top:1px solid var(--line)}
+.final h2{margin:0 auto}
+.final .btn{margin-top:28px}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* Motion: reveal on enter, chat in order, calculator floats in. Off for reduced motion. */
+@media (prefers-reduced-motion: no-preference){
+  .rise{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+  .rise.in{opacity:1;transform:none}
+  .hero .rise:nth-child(2){transition-delay:.06s}.hero .rise:nth-child(3){transition-delay:.12s}.hero .rise:nth-child(4){transition-delay:.18s}
+  .calc{animation:floatIn 1s .5s var(--ease) both}
+  @keyframes floatIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  .chat .b,.chat .who{opacity:0;transform:translateY(10px) scale(.98);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+  .chat.in .b,.chat.in .who{opacity:1;transform:none}
+}
+
+/* Mobile */
+@media (max-width: 860px){
+  .nav-links{display:none}
+  .hero{padding:28px 0 56px}
+  .hero .wrap,.story .wrap,.faq .wrap{grid-template-columns:minmax(0,1fr);gap:36px}
+  .hero .wrap > *,.story .wrap > *,.faq .wrap > *{min-width:0}
+  .calc{position:relative;left:auto;bottom:auto;width:auto;margin:-48px 14px 0}
+  .chat{margin:0;max-width:none}
+  section{padding:72px 0}
+  .path{grid-template-columns:1fr;gap:28px}
+  .path::before{top:28px;bottom:28px;left:27px;right:auto;width:1.5px;height:auto}
+  .stop{display:grid;grid-template-columns:56px 1fr;gap:0 18px;padding:0}
+  .stop h3{margin:4px 0 4px}
+  .stop p{grid-column:2}
+  .bento{grid-template-columns:1fr}
+  .choices{max-width:none}
+  .tile.big{grid-row:auto;min-height:0;gap:40px}
+}
+@media (max-width: 520px){ .choices{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true"><i class="ph-fill ph-arrow-u-up-left"></i></span>Galti Topup</a>
+    <div class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#deal">What you get</a>
+      <a href="#faq">Questions</a>
+    </div>
+    <a class="btn btn-primary btn-small" href="#help" data-open="">Get help</a>
+  </div>
+</nav>
+
+<main id="top">
+  <header class="hero">
+    <div class="wrap">
+      <div>
+        <h1 class="rise">Wrong top-up? Get your <em>money back.</em></h1>
+        <p class="lede rise">Sell stuck NTC or Ncell balance. Or buy recharge for less.</p>
+        <div class="choices rise">
+          <a class="choice dark" href="#sell" data-open="sell">
+            <i class="ph ph-hand-coins"></i>
+            <span><b>Sell your recharge</b><small>Get your money back</small></span>
+            <i class="ph ph-arrow-right go"></i>
+          </a>
+          <a class="choice light" href="#buy" data-open="buy">
+            <i class="ph ph-lightning"></i>
+            <span><b>Recharge for cheap</b><small>Save up to 10%</small></span>
+            <i class="ph ph-arrow-right go"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="visual rise">
+        <div class="photo" id="photo">
+          <img src="assets/hero.jpg" width="1400" height="1180" alt="A hand holding a phone">
+          <div class="screen" id="screen" aria-hidden="true">
+            <div class="keys">
+              <span><b>4</b><small>GHI</small></span><span><b>5</b><small>JKL</small></span><span><b>6</b><small>MNO</small></span>
+              <span><b>7</b><small>PQRS</small></span><span><b>8</b><small>TUV</small></span><span><b>9</b><small>WXYZ</small></span>
+            </div>
+            <div class="ussd">
+              Your balance is Rs. 40,000.00<br>
+              Expires on Nov 20, 2028
+              <span class="ok">OK</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc">
+          <label for="stuck">Stuck on my number <output id="stuck-out">Rs 10,000</output></label>
+          <input type="range" id="stuck" autocomplete="off" min="500" max="40000" step="500" value="40000">
+          <div class="back"><span>You could get back</span><strong id="back-out">Rs 9,000</strong></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Story -->
+  <section class="story" aria-labelledby="story-h">
+    <div class="wrap">
+      <div class="rise">
+        <h2 id="story-h">No refund from the telecom?</h2>
+        <p class="sub">Prepaid top-ups usually can't be refunded. Selling the balance is the way out.</p>
+      </div>
+      <div class="chat" id="chat" aria-label="Example conversation">
+        <p class="b them">I pressed top-up instead of load wallet. Rs 10,000 is now sitting on my NTC number.</p>
+        <p class="b them">Customer care says no refund.</p>
+        <p class="who">You</p>
+        <p class="b us">We hear this a lot. Lots of people recharge every day, so let's sell it to them.</p>
+        <p class="b us">They pay you, you send them balance. You get most of your money back.</p>
+        <p class="who r">Galti Topup</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <h2 id="how-h" class="rise">How it works</h2>
+      <div class="path">
+        <div class="stop rise">
+          <span class="dot"><i class="ph ph-chat-circle-text"></i></span>
+          <h3>Tell us</h3>
+          <p>Your number, network and how much is stuck.</p>
+        </div>
+        <div class="stop rise">
+          <span class="dot"><i class="ph ph-users-three"></i></span>
+          <h3>We match buyers</h3>
+          <p>People who need recharge anyway pay you first, by eSewa, Khalti or bank.</p>
+        </div>
+        <div class="stop rise">
+          <span class="dot"><i class="ph ph-arrows-left-right"></i></span>
+          <h3>You send balance</h3>
+          <p>Only after the money reaches you. Small amounts, a few each day, until it's gone.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Deal -->
+  <section id="deal" aria-labelledby="deal-h" style="padding-top:0">
+    <div class="wrap">
+      <h2 id="deal-h" class="rise">What you get</h2>
+      <div class="bento">
+        <div class="tile big rise">
+          <div>
+            <h3>Sellers</h3>
+          </div>
+          <div>
+            <div class="big-num"><small>up to</small>90%</div>
+            <p>of your money back, instead of zero.</p>
+            <ul class="ticks">
+              <li><i class="ph ph-check"></i>You get paid before you send anything.</li>
+              <li><i class="ph ph-check"></i>We find the buyers for you.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="tile rise">
+          <h3>Buyers</h3>
+          <div class="price"><b>Rs 90</b><s>Rs 100</s></div>
+          <p class="muted">Same NTC or Ncell balance, about 10% cheaper.</p>
+        </div>
+        <div class="tile rise">
+          <h3>Safe</h3>
+          <p class="muted">Balance moves with your phone's own transfer service. We never ask for your PIN or OTP.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq" aria-labelledby="faq-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="rise">
+        <h2 id="faq-h">Questions</h2>
+      </div>
+      <div class="rise">
+        <details>
+          <summary>Can't NTC or Ncell just refund me?<i class="ph ph-plus"></i></summary>
+          <p>For prepaid top-ups, usually not. That's why selling the balance to people who need it is the most practical way out.</p>
+        </details>
+        <details>
+          <summary>How long does it take?<i class="ph ph-plus"></i></summary>
+          <p>It depends on the amount and the network. Balance can only be sent in small parts each day, and Ncell allows less per day than NTC. We'll give you an honest estimate before you start.</p>
+        </details>
+        <details>
+          <summary>Is it safe?<i class="ph ph-plus"></i></summary>
+          <p>The buyer pays you first. You send balance only after you see the money. Never share your PIN, OTP or wallet password with anyone, including us.</p>
+        </details>
+        <details>
+          <summary>Which networks work?<i class="ph ph-plus"></i></summary>
+          <p>NTC and Ncell prepaid numbers.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final" aria-labelledby="final-h">
+    <div class="wrap rise">
+      <h2 id="final-h">Stuck balance? Sell it.</h2>
+      <a class="btn btn-primary" href="#sell" data-open="sell">Sell my recharge</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Galti Topup</span>
+    <span>Independent service. Not part of Nepal Telecom or Ncell.</span>
+  </div>
+</footer>
+
+<dialog class="flow" id="flow" aria-labelledby="flow-h">
+  <div class="sheet" tabindex="-1">
+    <div class="sheet-top">
+      <button class="icon-btn" id="back" type="button" aria-label="Back" hidden><i class="ph ph-arrow-left"></i></button>
+      <div class="dots" id="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+      <button class="icon-btn" id="close" type="button" aria-label="Close"><i class="ph ph-x"></i></button>
+    </div>
+
+    <div class="step" data-step="choose">
+      <h3 id="flow-h">What do you need?</h3>
+      <div class="choices">
+        <button class="choice dark" type="button" data-pick="sell">
+          <i class="ph ph-hand-coins"></i>
+          <span><b>Sell your recharge</b><small>Get your money back</small></span>
+          <i class="ph ph-arrow-right go"></i>
+        </button>
+        <button class="choice light" type="button" data-pick="buy">
+          <i class="ph ph-lightning"></i>
+          <span><b>Recharge for cheap</b><small>Save up to 10%</small></span>
+          <i class="ph ph-arrow-right go"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="step" data-step="amount">
+      <h3 id="amt-q">How much is stuck?</h3>
+      <p class="lead" id="amt-lead">Pick the amount on your number.</p>
+      <div class="field">
+        <div class="chips" role="group" aria-labelledby="amt-q" id="amounts"></div>
+        <div class="phone other" id="other-wrap">
+          <span>Rs</span>
+          <input id="other" inputmode="numeric" autocomplete="off" aria-label="Amount in rupees" maxlength="6">
+        </div>
+      </div>
+      <div class="quote empty" id="quote" aria-live="polite">
+        <small id="quote-label">You get about</small>
+        <b id="quote-num">Rs 0</b>
+        <p id="quote-note">Pick an amount to see.</p>
+      </div>
+      <p class="err-msg" id="amt-err" aria-live="assertive"></p>
+      <button class="btn btn-primary" type="button" id="to-number">Continue</button>
+    </div>
+
+    <div class="step" data-step="number">
+      <h3>Your number</h3>
+      <p class="lead" id="num-lead">The number with the stuck balance.</p>
+      <div class="field">
+        <label for="phone">Mobile number</label>
+        <div class="phone">
+          <span>+977</span>
+          <input id="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="98XXXXXXXX" aria-describedby="phone-hint">
+        </div>
+        <p class="hint" id="phone-hint" aria-live="polite">We'll message you on WhatsApp.</p>
+      </div>
+      <div class="field">
+        <span class="label" id="net-label">Network</span>
+        <div class="chips" role="group" aria-labelledby="net-label" id="networks">
+          <button type="button" class="chip" data-net="NTC" aria-pressed="false">NTC</button>
+          <button type="button" class="chip" data-net="Ncell" aria-pressed="false">Ncell</button>
+        </div>
+      </div>
+      <p class="err-msg" id="num-err" aria-live="assertive"></p>
+      <button class="btn btn-primary" type="button" id="to-review">Continue</button>
+    </div>
+
+    <div class="step" data-step="review">
+      <h3>Check and send</h3>
+      <p class="lead">We'll reply on WhatsApp with the next steps.</p>
+      <ul class="summary" id="summary"></ul>
+      <ul class="promises">
+        <li><i class="ph ph-hand-coins"></i>Money first, balance after. Always.</li>
+        <li><i class="ph ph-lock-simple"></i>We never ask for your PIN or OTP.</li>
+      </ul>
+      <p class="err-msg" id="send-err" aria-live="assertive"></p>
+      <button class="btn btn-primary" type="button" id="send"><i class="ph ph-whatsapp-logo"></i><span>Send on WhatsApp</span></button>
+      <button class="alt" type="button" id="copy">Copy details instead</button>
+    </div>
+
+    <div class="step" data-step="done" role="status">
+      <div class="done-mark"><i class="ph ph-check"></i></div>
+      <h3>Sent. We'll be in touch.</h3>
+      <p class="lead" id="done-text">Keep your phone close. We usually reply the same day.</p>
+      <button class="btn btn-primary" type="button" id="finish">Done</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+/*
+  SETUP: requests go to one of these. Fill at least one before going live.
+  WHATSAPP: your number with country code, digits only, e.g. "97798XXXXXXXX".
+  FORM_ENDPOINT: optional URL that accepts a JSON POST (Formspree, Google Apps Script...).
+*/
+const WHATSAPP = "";
+const FORM_ENDPOINT = "";
+const PAYBACK = 0.9; // share of the stuck amount a seller can get back, shown in the hero calculator
+
+const $ = s => document.querySelector(s);
+const rs = n => "Rs " + Math.round(n).toLocaleString("en-IN");
+
+/* Project the "Top-up successful" screen onto the phone in the photo.
+   Corners are the phone screen's corners as fractions of the photo: TL, TR, BL, BR. */
+const CORNERS = [[0.482,0.054],[0.707,0.160],[0.216,0.593],[0.468,0.721]];
+function adj(m){return[m[4]*m[8]-m[5]*m[7],m[2]*m[7]-m[1]*m[8],m[1]*m[5]-m[2]*m[4],m[5]*m[6]-m[3]*m[8],m[0]*m[8]-m[2]*m[6],m[2]*m[3]-m[0]*m[5],m[3]*m[7]-m[4]*m[6],m[1]*m[6]-m[0]*m[7],m[0]*m[4]-m[1]*m[3]]}
+function mm(a,b){const c=[];for(let i=0;i<3;i++)for(let j=0;j<3;j++){let s=0;for(let k=0;k<3;k++)s+=a[3*i+k]*b[3*k+j];c.push(s)}return c}
+function mv(m,v){return[m[0]*v[0]+m[1]*v[1]+m[2]*v[2],m[3]*v[0]+m[4]*v[1]+m[5]*v[2],m[6]*v[0]+m[7]*v[1]+m[8]*v[2]]}
+function basis(p){const m=[p[0][0],p[1][0],p[2][0],p[0][1],p[1][1],p[2][1],1,1,1];const v=mv(adj(m),[p[3][0],p[3][1],1]);return mm(m,[v[0],0,0,0,v[1],0,0,0,v[2]])}
+function fitScreen(){
+  const photo = $("#photo"), el = $("#screen");
+  const W = photo.clientWidth, H = photo.clientHeight, w = el.offsetWidth, h = el.offsetHeight;
+  const src = [[0,0],[w,0],[0,h],[w,h]], dst = CORNERS.map(([x,y]) => [x*W, y*H]);
+  const t = mm(basis(dst), adj(basis(src))).map((v,_,a) => v / a[8]);
+  el.style.transform = `matrix3d(${t[0]},${t[3]},0,${t[6]},${t[1]},${t[4]},0,${t[7]},0,0,1,0,${t[2]},${t[5]},0,${t[8]})`;
+  el.classList.add("ready");
+}
+new ResizeObserver(fitScreen).observe($("#photo"));
+
+/* Hero calculator */
+function calc(){
+  const v = Number($("#stuck").value);
+  $("#stuck-out").textContent = rs(v);
+  $("#back-out").textContent = rs(v * PAYBACK);
+}
+$("#stuck").addEventListener("input", calc); calc();
+
+/* Flow */
+const BUY_RATE = 0.9;  // buyers pay this share of the face value
+const AMOUNTS = { sell: [1000, 2000, 4000, 10000, 40000], buy: [100, 200, 500, 1000] };
+const LIMITS  = { sell: [100, 100000], buy: [50, 5000] };
+const COPY = {
+  sell: { q: "How much is stuck?", lead: "Pick the amount on your number.", label: "You get back about",
+          note: a => `Instead of losing ${rs(a)}. Paid in parts as buyers come in.`,
+          numLead: "The number with the stuck balance.", what: "Selling", total: "You get about",
+          done: "We'll tell you how fast we can sell it." },
+  buy:  { q: "How much recharge?", lead: "Pick the amount you need.", label: "You pay",
+          note: a => `Instead of ${rs(a)}. You save ${rs(a * (1 - BUY_RATE))}.`,
+          numLead: "The number you want recharged.", what: "Recharge", total: "You pay",
+          done: "We'll message you when a seller on your network is ready." }
+};
+const flow = $("#flow");
+const f = { mode: null, amount: null, net: null, phone: "", trail: [] };
+let sliderTouched = false;
+$("#stuck").addEventListener("input", () => { sliderTouched = true; });
+
+const value = a => f.mode === "sell" ? a * PAYBACK : a * BUY_RATE;
+
+function show(step, push = true){
+  const cur = flow.querySelector(".step.show");
+  if (push && cur && cur.dataset.step !== step) f.trail.push(cur.dataset.step);
+  flow.querySelectorAll(".step").forEach(el => el.classList.toggle("show", el.dataset.step === step));
+  const order = ["amount", "number", "review"], i = order.indexOf(step);
+  $("#dots").style.visibility = i < 0 ? "hidden" : "visible";
+  $("#dots").querySelectorAll("span").forEach((d, j) => d.classList.toggle("on", j === i));
+  $("#back").hidden = !f.trail.length || step === "done";
+  const first = flow.querySelector(`.step[data-step="${step}"] input, .step[data-step="${step}"] button.chip, .step[data-step="${step}"] .choice`);
+  if (first && step !== "amount") first.focus({ preventScroll: true });
+}
+
+function setMode(mode){
+  if (f.mode !== mode) { f.amount = null; }
+  f.mode = mode;
+  const c = COPY[mode];
+  $("#amt-q").textContent = c.q; $("#amt-lead").textContent = c.lead;
+  $("#quote-label").textContent = c.label; $("#num-lead").textContent = c.numLead;
+  const box = $("#amounts");
+  box.innerHTML = AMOUNTS[mode].map(a => `<button type="button" class="chip" data-amt="${a}" aria-pressed="false">${a.toLocaleString("en-IN")}</button>`).join("")
+    + `<button type="button" class="chip" data-amt="other" aria-pressed="false">Other</button>`;
+  $("#other-wrap").classList.remove("show"); $("#other").value = "";
+  box.querySelectorAll(".chip").forEach(ch => ch.addEventListener("click", () => pickAmount(ch)));
+  if (mode === "sell" && sliderTouched) presetAmount(Number($("#stuck").value));
+  quote();
+}
+
+function presetAmount(a){
+  const chip = $("#amounts").querySelector(`[data-amt="${a}"]`) || $("#amounts").querySelector('[data-amt="other"]');
+  if (chip.dataset.amt === "other") $("#other").value = a;
+  pickAmount(chip, false);
+}
+function pickAmount(chip, focus = true){
+  $("#amounts").querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x === chip));
+  const other = chip.dataset.amt === "other";
+  $("#other-wrap").classList.toggle("show", other);
+  f.amount = other ? (Number($("#other").value) || null) : Number(chip.dataset.amt);
+  if (other && focus) $("#other").focus();
+  $("#amt-err").textContent = "";
+  quote();
+}
+$("#other").addEventListener("input", e => {
+  e.target.value = e.target.value.replace(/\D/g, "");
+  f.amount = Number(e.target.value) || null;
+  quote();
+});
+function quote(){
+  const q = $("#quote"), a = f.amount;
+  q.classList.toggle("empty", !a);
+  $("#quote-num").textContent = rs(a ? value(a) : 0);
+  $("#quote-note").textContent = a ? COPY[f.mode].note(a) : "Pick an amount to see.";
+}
+$("#to-number").addEventListener("click", () => {
+  const [lo, hi] = LIMITS[f.mode], a = f.amount;
+  if (!a) return $("#amt-err").textContent = "Pick an amount first.";
+  if (a < lo || a > hi) return $("#amt-err").textContent = `Choose between ${rs(lo)} and ${rs(hi)}.`;
+  show("number");
+});
+
+const NTC = ["984","985","986","974","975","976"], NCELL = ["980","981","982","970"];
+function setNet(n){
+  f.net = n;
+  $("#networks").querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x.dataset.net === n));
+  $("#num-err").textContent = "";
+}
+$("#networks").querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => setNet(c.dataset.net)));
+$("#phone").addEventListener("input", e => {
+  const v = e.target.value.replace(/\D/g, "").slice(0, 10);
+  e.target.value = v; f.phone = v;
+  const p = v.slice(0, 3), hint = $("#phone-hint");
+  hint.classList.remove("err");
+  if (NTC.includes(p)) { setNet("NTC"); hint.textContent = "Looks like NTC."; }
+  else if (NCELL.includes(p)) { setNet("Ncell"); hint.textContent = "Looks like Ncell."; }
+  else hint.textContent = "We'll message you on WhatsApp.";
+});
+$("#to-review").addEventListener("click", () => {
+  if (!/^9[678]\d{8}$/.test(f.phone)) {
+    $("#phone-hint").classList.add("err");
+    $("#phone-hint").textContent = "Enter a 10-digit Nepali mobile number (starts with 98, 97 or 96).";
+    return $("#phone").focus();
+  }
+  if (!f.net) return $("#num-err").textContent = "Pick your network.";
+  const c = COPY[f.mode];
+  $("#summary").innerHTML =
+    `<li><span>${c.what}</span><b>${rs(f.amount)}</b></li>
+     <li><span>Network</span><b>${f.net}</b></li>
+     <li><span>Number</span><b>${f.phone}</b></li>
+     <li class="total"><span>${c.total}</span><b>${rs(value(f.amount))}</b></li>`;
+  $("#send-err").textContent = "";
+  show("review");
+});
+
+function message(){
+  return f.mode === "sell"
+    ? `Hi Galti Topup! I want to sell ${rs(f.amount)} of ${f.net} balance on ${f.phone} (topped up by mistake). Your page says I get about ${rs(value(f.amount))}.`
+    : `Hi Galti Topup! I want ${rs(f.amount)} of ${f.net} recharge on ${f.phone} for ${rs(value(f.amount))}.`;
+}
+$("#send").addEventListener("click", async () => {
+  const err = $("#send-err"); err.textContent = "";
+  if (!WHATSAPP && !FORM_ENDPOINT) return err.textContent = "We're not taking requests yet. Use “Copy details” and check back soon.";
+  const btn = $("#send"); btn.disabled = true; btn.style.opacity = .6;
+  let ok = false;
+  if (FORM_ENDPOINT) {
+    try {
+      const r = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({ type: f.mode, amount: f.amount, value: Math.round(value(f.amount)), network: f.net, phone: f.phone, at: new Date().toISOString() }) });
+      ok = r.ok;
+    } catch (_) { ok = false; }
+  }
+  if (WHATSAPP) { window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message())}`, "_blank", "noopener"); ok = true; }
+  btn.disabled = false; btn.style.opacity = "";
+  if (!ok) return err.textContent = "Couldn't send. Check your internet and try again.";
+  $("#done-text").textContent = COPY[f.mode].done;
+  show("done");
+});
+$("#copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(message()); $("#copy").textContent = "Copied"; }
+  catch (_) { $("#copy").textContent = "Couldn't copy"; }
+  setTimeout(() => $("#copy").textContent = "Copy details instead", 1800);
+});
+
+function openFlow(mode){
+  f.trail = [];
+  if (mode) { setMode(mode); show("amount", false); } else show("choose", false);
+  if (!flow.open) { flow.showModal(); flow.querySelector(".sheet").focus(); }
+}
+function closeFlow(){
+  if (flow.open) flow.close();
+  if (/^#(sell|buy|help)$/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
+}
+flow.querySelectorAll("[data-pick]").forEach(b => b.addEventListener("click", () => { setMode(b.dataset.pick); show("amount"); }));
+document.querySelectorAll("[data-open]").forEach(a => a.addEventListener("click", e => {
+  e.preventDefault();
+  history.replaceState(null, "", a.getAttribute("href"));
+  openFlow(a.dataset.open || null);
+}));
+$("#back").addEventListener("click", () => { const prev = f.trail.pop(); if (prev) show(prev, false); });
+$("#close").addEventListener("click", closeFlow);
+$("#finish").addEventListener("click", closeFlow);
+flow.addEventListener("cancel", e => { e.preventDefault(); closeFlow(); });
+flow.addEventListener("click", e => { if (e.target === flow) closeFlow(); });
+function fromHash(){
+  const m = location.hash.slice(1);
+  if (m === "sell" || m === "buy") openFlow(m); else if (m === "help") openFlow(null);
+}
+window.addEventListener("hashchange", fromHash); fromHash();
+
+/* Reveal on enter */
+const io = new IntersectionObserver(es => es.forEach(en => {
+  if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+}), { threshold: .15 });
+document.querySelectorAll(".rise, .chat").forEach(el => io.observe(el));
+document.querySelectorAll("#chat > *").forEach((el, i) => el.style.transitionDelay = (i * 0.28) + "s");
+$("#yr").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
